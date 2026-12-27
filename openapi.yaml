@@ -1,0 +1,63 @@
+openapi: 3.0.3
+info:
+  title: Blinkut Flash Sale API
+  version: 1.0.0
+paths:
+  /api/eval/setup:
+    post:
+      summary: Test-only inventory seed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [store_id, product_id, stock, users]
+              properties:
+                store_id: {type: string}
+                product_id: {type: string}
+                stock: {type: integer, minimum: 0}
+                users: {type: integer, minimum: 0}
+      responses: {'200': {description: Seeded inventory and test users}}
+  /api/stores/{storeId}/products:
+    get:
+      parameters: [{in: path, name: storeId, required: true, schema: {type: string}}]
+      responses: {'200': {description: Store product read model}}
+  /api/cart/reserve:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [store_id, product_id, qty]
+              properties:
+                store_id: {type: string}
+                product_id: {type: string}
+                qty: {type: integer, minimum: 1}
+      responses:
+        '200': {description: Reservation created}
+        '409': {description: Sold out}
+        '429': {description: Load shed; Retry-After header}
+  /api/checkout:
+    post:
+      parameters: [{in: header, name: Idempotency-Key, required: true, schema: {type: string}}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reservation_id]
+              properties:
+                reservation_id: {type: string}
+      responses: {'202': {description: Payment pending order}}
+  /api/payments/webhook:
+    post:
+      parameters: [{in: header, name: X-Signature, required: true, schema: {type: string}}]
+      responses: {'200': {description: Payment webhook processed}}
+  /api/orders/{id}:
+    get:
+      parameters: [{in: path, name: id, required: true, schema: {type: string}}]
+      responses: {'200': {description: Order status}}
