@@ -1,6 +1,11 @@
 # Blinkut Flash Sale — rapid submission MVP
 
 Java 17 / Spring Boot 3 / JPA / MySQL / Kafka-ready Docker Compose.
+I built a Flash Sale backend application using Java 17, Spring Boot, Spring Data JPA, and MySQL to handle high-concurrency sale operations.
+
+The application focuses on REST API development, data persistence, input validation, and handling concurrent requests reliably.
+
+I designed the backend architecture with scalability, performance, and data consistency in mind, and documented the architecture and technical trade-offs.
 
 ## Run (Docker)
 ```bash
